@@ -1,0 +1,34 @@
+
+$ docker build . -t socialmedia
+$ docker compose up
+
+$ docker compose down
+
+# Register a New User
+curl -X POST -H "Content-Type: application/json" -d '{
+  "username": "coopercoote",
+  "email": "ccoote@gmail.com",
+  "password": "cg123"
+}' -k http://localhost:3000/register
+{"message":"The user coopercoote has been added"}
+
+# Register with Existing User Details
+curl -X POST -H "Content-Type: application/json" -d '{
+  "username": "coopercoote",
+  "email": "ccoote@gmail.com",
+  "password": "cg123"
+}' -k http://localhost:3000/register
+{"message":"User already exists"}
+
+
+# Login with username, password you just registered
+curl  -X POST  -H 'Content-Type: application/json'  -d '{
+    "username":"coopercoote",
+    "password":"cg123"}' -k 'http://localhost:3000/login'
+{"message":"coopercoote has logged in"}
+
+# Login with Incorrect Password
+curl  -X POST  -H 'Content-Type: application/json'  -d '{
+    "username":"coopercoote",
+    "password":"4321"}' -k 'http://localhost:3000/login'
+{"message":"Invalid credentials"}
